@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Alves Advocacia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c5a059;
+            --bg: #0a0e14;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+        body {
+            background: var(--bg);
+            color: #e0e6ed;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 24px;
+        }
+        .admin-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 640px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--gold);
+        }
+        p, li {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+        .form-group {
+            margin: 1.25rem 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            color: #94a3b8;
+        }
+        input {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gold);
+            color: black;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        .panel {
+            padding: 1rem 1.25rem;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            margin-top: 1rem;
+        }
+        .ok {
+            color: #00ffa3;
+            font-size: 0.9rem;
+            display: none;
+            margin-top: 0.75rem;
+        }
+        a { color: var(--gold); }
+    </style>
+</head>
+<body>
+    <div class="admin-card">
+        <h1>Painel de Integracao</h1>
+        <p>Em producao, a chave da OpenAI deve ficar no provedor, nunca no navegador. Esta pagina serve para configurar uma URL externa do backend quando o frontend estiver hospedado separado.</p>
+
+        <div class="panel">
+            <strong>Fluxo recomendado</strong>
+            <p>Se voce publicar tudo na Netlify, nao precisa preencher nada aqui. O site vai usar automaticamente <code>/api/chat</code>.</p>
+        </div>
+
+        <div class="form-group">
+            <label for="api-url">URL do backend da IA</label>
+            <input type="text" id="api-url" placeholder="https://seu-site.netlify.app/api/chat">
+        </div>
+
+        <div class="form-group">
+            <label for="phone-lead">WhatsApp de conversao</label>
+            <input type="text" id="phone-lead" placeholder="5511998274209">
+        </div>
+
+        <button class="btn" onclick="saveConfig()">Salvar configuracoes</button>
+        <p class="ok" id="save-msg">Configuracoes salvas com sucesso.</p>
+
+        <div class="panel">
+            <strong>Variaveis na Netlify</strong>
+            <p><code>OPENAI_API_KEY</code>, <code>OPENAI_MODEL</code>, <code>WHATSAPP_PHONE</code> e opcionalmente <code>ALLOWED_ORIGIN</code>.</p>
+            <p>O guia resumido esta em <a href="DEPLOY_GRATUITO.md" target="_blank">DEPLOY_GRATUITO.md</a>.</p>
+        </div>
+    </div>
+
+    <script>
+        function saveConfig() {
+            const apiUrl = document.getElementById('api-url').value.trim();
+            const phone = document.getElementById('phone-lead').value.trim();
+
+            if (apiUrl) {
+                localStorage.setItem('ALVES_API_URL', apiUrl);
+            } else {
+                localStorage.removeItem('ALVES_API_URL');
+            }
+
+            if (phone) {
+                localStorage.setItem('ALVES_LEAD_PHONE', phone);
+            } else {
+                localStorage.removeItem('ALVES_LEAD_PHONE');
+            }
+
+            const msg = document.getElementById('save-msg');
+            msg.style.display = 'block';
+            setTimeout(() => {
+                msg.style.display = 'none';
+            }, 2500);
+        }
+
+        document.getElementById('api-url').value = localStorage.getItem('ALVES_API_URL') || '';
+        document.getElementById('phone-lead').value = localStorage.getItem('ALVES_LEAD_PHONE') || '5511998274209';
+    </script>
+</body>
+</html>
